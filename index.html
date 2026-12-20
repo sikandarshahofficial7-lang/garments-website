@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>NOOR — Contemporary Eastern Wear</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">Free delivery across Pakistan on orders over Rs. 5,000</div>
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+    <a class="brand" href="#home" aria-label="NOOR home">NOOR</a>
+    <nav class="nav" id="mainNav">
+      <a href="#shop" data-category="New">New In</a>
+      <a href="#shop" data-category="Women">Women</a>
+      <a href="#shop" data-category="Men">Men</a>
+      <a href="#shop" data-category="Kids">Kids</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-box">
+      <button class="icon-btn search-close" id="searchClose" aria-label="Close search">×</button>
+      <p>What are you looking for?</p>
+      <input id="searchInput" type="search" placeholder="Search kurta, abaya, hoodie..." autocomplete="off">
+      <div class="search-suggestions">Popular: <button>Kurta</button><button>Abaya</button><button>Hoodie</button></div>
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Your Bag</h2><button class="icon-btn" id="cartClose" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <footer class="footer" id="footer">
+    <div class="footer-brand"><a class="brand" href="#home">NOOR</a><p>Modern silhouettes, rooted in tradition.</p></div>
+    <div><h3>Shop</h3><a href="#shop" data-category="Women">Women</a><a href="#shop" data-category="Men">Men</a><a href="#shop" data-category="Kids">Kids</a></div>
+    <div><h3>Help</h3><a href="#contact">Contact</a><a href="#contact">Shipping & returns</a><a href="#contact">Size guide</a></div>
+    <div><h3>Follow</h3><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
