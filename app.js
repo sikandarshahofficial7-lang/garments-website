@@ -95,6 +95,65 @@ function placeOrder(){alert("Thank you! Your order has been placed.");cart=[];sa
 
 function contact(){app.innerHTML=`<div class="contact"><div class="contact-copy"><p class="eyebrow">Customer care</p><h1>We’re here to help.</h1><p>Questions about sizing, fabric, delivery or an existing order? Our team usually replies within one working day.</p><p><b>WhatsApp</b><br>+92 300 1234567<br><br><b>Email</b><br>hello@noor.com.pk</p></div><form class="contact-form" onsubmit="event.preventDefault();alert('Thank you. We will be in touch soon.')"><h2>Send us a message</h2><div class="field"><label>Name</label><input required></div><div class="field"><label>Email or mobile</label><input required></div><div class="field"><label>Message</label><textarea required></textarea></div><button class="btn">Send message</button></form></div>`;}
 
+function newYearSale() {
+  const saleProducts = products.slice(0, 6);
+  app.innerHTML = `
+    <div class="sale-page">
+      <section class="sale-hero">
+        <div class="sale-copy">
+          <p class="eyebrow">Limited time · New Year 2027</p>
+          <h1>Welcome the year<br><span>in style.</span></h1>
+          <p>Enjoy up to 30% off selected eastern wear. Begin the year with considered pieces made for every occasion.</p>
+          <div class="countdown" id="saleCountdown">
+            <div class="countdown-item"><strong id="days">00</strong><span>Days</span></div>
+            <div class="countdown-item"><strong id="hours">00</strong><span>Hours</span></div>
+            <div class="countdown-item"><strong id="minutes">00</strong><span>Minutes</span></div>
+            <div class="countdown-item"><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+          <a class="btn" href="#shop">Shop the sale</a>
+        </div>
+        <div class="sale-image"><img src="assets/hero.svg" alt="New Year collection"></div>
+      </section>
+      <section class="sale-products">
+        <div class="section-head"><h2>New Year Edit</h2><a class="text-link" href="#shop">View all</a></div>
+        <div class="product-grid">${saleProducts.map(p => {
+          const salePrice = Math.round(p.price * (p.id % 2 ? 0.75 : 0.7) / 10) * 10;
+          return `<article class="product-card">
+            <div class="product-image" onclick="location.hash='product/${p.id}'">
+              <span class="badge">${p.id % 2 ? "25% Off" : "30% Off"}</span>
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              <button class="quick-add" onclick="event.stopPropagation();quickAdd(${p.id})">Quick Add</button>
+            </div>
+            <div class="product-info"><h3>${p.name}</h3><div class="product-meta"><span>${p.fabric}</span><div class="sale-price"><span class="old">${money(p.price)}</span><strong>${money(salePrice)}</strong></div></div></div>
+          </article>`;
+        }).join("")}</div>
+      </section>
+    </div>`;
+  startSaleCountdown();
+}
+
+function startSaleCountdown() {
+  const target = new Date();
+  target.setFullYear(2027, 0, 1);
+  target.setHours(0, 0, 0, 0);
+  const update = () => {
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    if (document.getElementById("saleCountdown")) {
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      diff %= 86400000;
+      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      diff %= 3600000;
+      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000)).padStart(2, "0");
+      diff %= 60000;
+      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000)).padStart(2, "0");
+    }
+  };
+  update();
+  clearInterval(window.saleCountdownTimer);
+  window.saleCountdownTimer = setInterval(update, 1000);
+}
+
 function addToCart(id,size="M"){const key=id+"-"+size;const item=cart.find(i=>i.key===key);if(item)item.qty++;else cart.push({key,id,size,qty:1});saveCart();renderCart();showToast("Added to bag");openCart();}
 function quickAdd(id){addToCart(id,"M");}
 function removeCart(key){cart=cart.filter(i=>i.key!==key);saveCart();renderCart();}
@@ -116,7 +175,7 @@ function closeCart(){document.getElementById("cartDrawer").classList.remove("ope
 
 function route(){
   const hash=location.hash.slice(1)||"home";
-  if(hash==="home")home();else if(hash==="shop")shop();else if(hash.startsWith("product/"))detail(hash.split("/")[1]);else if(hash==="cart")openCart();else if(hash==="checkout")checkout();else if(hash==="contact")contact();
+  if(hash==="home")home();else if(hash==="shop")shop();else if(hash.startsWith("product/"))detail(hash.split("/")[1]);else if(hash==="cart")openCart();else if(hash==="checkout")checkout();else if(hash==="contact")contact();else if(hash==="new-year-sale")newYearSale();
   window.scrollTo({top:0,behavior:"instant"});
   document.querySelector(".nav").classList.remove("open");
 }
